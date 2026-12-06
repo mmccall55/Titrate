@@ -27,7 +27,7 @@ SEED = """async (d) => {
     tx.objectStore('userProfile').put(d.p); tx.oncomplete=r});
   db.close(); return true; }"""
 
-TODAY = date(2026, 8, 13)
+TODAY = date.today()
 PERIODS = ("Week", "Month", "90 Days", "All Time")
 PROFILE = {"id": 1, "unitSystem": "metric", "age": 35, "gender": "male",
            "height": 180, "activityLevel": 1.2, "goalWeight": 80}

@@ -152,7 +152,7 @@ One-time setup, from the repository root:
 
 ```
 python -m venv .venv
-.venv/Scripts/python -m pip install playwright
+.venv/Scripts/python -m pip install playwright pillow
 .venv/Scripts/python -m playwright install chromium
 ```
 
