@@ -38,9 +38,10 @@ refuses to run on unexpected input.
 
 ## Adding a change
 
-**1. Find the anchor in the last artifact in the chain**, currently
-`build/.artifacts/titrate-index-dosetime.js` (patch 22 output). Run the build
-once to generate it — `.artifacts/` is gitignored.
+**1. Find the anchor in the last artifact in the chain**: the artifact column
+of the last row of the chain table in [CHAIN.md](CHAIN.md), which is generated
+and so always current (at patch 32, `build/.artifacts/titrate-index-nototal.js`).
+Run the build once to generate it — `.artifacts/` is gitignored.
 
 Do **not** take anchors from `docs/`. `docs/` is post-recolour, so any colour
 literal in an anchor must be the original purple (`#B19CD9`, and
