@@ -267,11 +267,11 @@ def main():
     targets = chain_targets()
     if not check:
         for p, content in targets.items():
-            p.write_text(content, encoding="utf-8")
+            p.write_text(content, encoding="utf-8", newline="\n")
     # INDEX last: it reads the frontmatter of everything above
     idx = build_index()
     if not check:
-        (DOCS / "INDEX.md").write_text(idx, encoding="utf-8")
+        (DOCS / "INDEX.md").write_text(idx, encoding="utf-8", newline="\n")
     targets[DOCS / "INDEX.md"] = idx
 
     if check:

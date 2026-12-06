@@ -488,7 +488,7 @@ def build_fork(patched: Path):
                 "GLPal"):
         if bad in html:
             die(f"index.html still contains {bad!r}")
-    (FORK / "index.html").write_text(html, encoding="utf-8")
+    (FORK / "index.html").write_text(html, encoding="utf-8", newline="\n")
 
     # ---- manifest.json ----------------------------------------------
     mf = json.loads((FORK / "manifest.json").read_text(encoding="utf-8"))
@@ -503,7 +503,8 @@ def build_fork(patched: Path):
     for icon in mf.get("icons", []):
         if not icon["src"].startswith("./"):
             icon["src"] = "./" + icon["src"].lstrip("/")
-    (FORK / "manifest.json").write_text(json.dumps(mf, indent=2) + "\n", encoding="utf-8")
+    (FORK / "manifest.json").write_text(json.dumps(mf, indent=2) + "\n", encoding="utf-8",
+                                        newline="\n")
 
     # ---- service worker ---------------------------------------------
     precache = sorted(
@@ -518,10 +519,11 @@ def build_fork(patched: Path):
 
     (FORK / "sw.js").write_text(SW_TEMPLATE.replace("__VERSION__", fingerprint)
                                 .replace("__PRECACHE__", json.dumps(precache, indent=2)),
-                                encoding="utf-8")
+                                encoding="utf-8", newline="\n")
 
-    (FORK / ".nojekyll").write_text("", encoding="utf-8")
-    (FORK / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    (FORK / ".nojekyll").write_text("", encoding="utf-8", newline="\n")
+    (FORK / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8",
+                                     newline="\n")
     print(f"[3] fork assembled  {len(precache) - 1} precached files  cache v{fingerprint}")
     return precache, fingerprint
 

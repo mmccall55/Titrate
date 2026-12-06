@@ -1,0 +1,10 @@
+# Keep LF in the working tree on every OS. The build hashes files on disk
+# (patch SHA gates, the service-worker cache fingerprint), so CRLF checkouts on
+# Windows would produce a different build from the same commit.
+* text=auto eol=lf
+
+*.png   binary
+*.ico   binary
+*.woff2 binary
+*.zip   binary
+*.pyc   binary

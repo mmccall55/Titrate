@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/Scripts/python build/*)",
+      "Bash(.venv/Scripts/python tests/*)",
+      "PowerShell(.venv/Scripts/python build/*)",
+      "PowerShell(.venv/Scripts/python tests/*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "PowerShell(git status*)",
+      "PowerShell(git diff*)",
+      "PowerShell(git log*)"
+    ],
+    "ask": [
+      "Bash(git push*)",
+      "PowerShell(git push*)"
+    ],
+    "deny": [
+      "Read(./exports/**)",
+      "Read(./backups/**)",
+      "Read(./private-data/**)",
+      "Read(./**/*.pat)"
+    ]
+  }
+}

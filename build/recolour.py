@@ -47,7 +47,7 @@ def main(paths):
         p = Path(p)
         src = p.read_text(encoding="utf-8", errors="surrogateescape")
         out, n = apply(src)
-        p.write_text(out, encoding="utf-8", errors="surrogateescape")
+        p.write_text(out, encoding="utf-8", errors="surrogateescape", newline="\n")
         print(f"  {p.name}: {n} colour references recoloured")
         total += n
     leftover = 0

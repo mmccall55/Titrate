@@ -7,3 +7,6 @@ exports/
 backups/
 private-data/
 *.pat
+.venv/
+CLAUDE.local.md
+.claude/settings.local.json

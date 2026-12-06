@@ -33,13 +33,16 @@ modified by a chain of deterministic, SHA-gated Python patch scripts in
 | the patch chain and its hashes | [docs-internal/CHAIN.md](docs-internal/CHAIN.md) |
 | everything, with what invalidates it | [docs-internal/INDEX.md](docs-internal/INDEX.md) |
 
-Machine-specific values — checkout path, where the GitHub token lives — are in
-project memory, not in this repository.
+Machine-specific values — the Python path, the checkout path — are in
+`CLAUDE.local.md` (gitignored), not in this repository.
 
 ## Build
 
+Use the project virtual environment's interpreter (`.venv/Scripts/python` on
+Windows); setup is in [WORKFLOW.md](docs-internal/WORKFLOW.md#running-the-tests).
+
 ```
-python3 build/build_fork.py     # rebuild docs/ from the pinned upstream capture
-python3 build/make_docs.py      # regenerate the derived documents
-python3 tests/test_<name>.py    # each test is standalone
+python build/build_fork.py     # rebuild docs/ from the pinned upstream capture
+python build/make_docs.py      # regenerate the derived documents
+python tests/test_<name>.py    # each test is standalone
 ```

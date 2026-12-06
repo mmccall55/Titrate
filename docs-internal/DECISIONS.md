@@ -1,5 +1,5 @@
 ---
-updated: 2026-10-13
+updated: 2026-12-06
 authority: current
 invalidated-by: nothing — append-only; a reversed decision gets a new entry, the old one stays
 ---
@@ -204,3 +204,20 @@ for a dose 3 days after. Method A carries the same error about 5 points lower.
 **Rejected by Marc:** rounding syringe units down; a warning above 15 mg.
 **Kept:** exact peak solve; a projected-peak line.
 
+
+## Work moves to a local Claude Code checkout; LF is enforced (2026-12-06)
+
+The repository moved from the Cowork project folder, reached through a mounted
+Linux VM, to a local Windows checkout used from Claude Code. Builds, tests,
+commits and pushes all run locally. The cloud-container test staging, the
+lock-file cleanup and the git-bundle push are retired.
+
+On Windows, Python text writes produce CRLF, which changed the service-worker
+cache fingerprint (and so the deployed cache name) for an unchanged app.
+`.gitattributes` now forces LF in the working tree, and `build_fork.py`,
+`recolour.py` and `make_docs.py` write with `newline="\n"`. A Windows build of
+`db7614d` reproduces the committed `docs/` byte-for-byte (cache
+`titrate-c9d408abab11`).
+
+**Rejected:** relying on `core.autocrlf` alone; it normalises commits but not
+the files the build hashes on disk.

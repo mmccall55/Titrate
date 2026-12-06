@@ -14,9 +14,9 @@ the file predates this scheme and has not been triaged yet.
 | document | purpose | updated | authority |
 |---|---|---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | What Titrate is and how it works. For how to change it, see [WORKFLOW.md](WORKFLOW.md). | 2026-10-13 | current |
-| [WORKFLOW.md](WORKFLOW.md) | How to change Titrate safely. For what the app is, see [ARCHITECTURE.md](ARCHITECTURE.md). | 2026-10-13 | current |
+| [WORKFLOW.md](WORKFLOW.md) | How to change Titrate safely. For what the app is, see [ARCHITECTURE.md](ARCHITECTURE.md). | 2026-12-06 | current |
 | [GOTCHAS.md](GOTCHAS.md) | Hard-won negative results. Each entry cost real time to discover. Read this | 2026-10-13 | current |
-| [DECISIONS.md](DECISIONS.md) | One entry per decision that would otherwise be re-litigated. Append-only. | 2026-10-13 | current |
+| [DECISIONS.md](DECISIONS.md) | One entry per decision that would otherwise be re-litigated. Append-only. | 2026-12-06 | current |
 | [OPEN-ITEMS.md](OPEN-ITEMS.md) | Known limitations and backlog. Nothing here is in progress. | 2026-10-13 | current |
 | [CHAIN.md](CHAIN.md) | Generated. Discovered by following SHA-256 links from the pinned upstream | generated | current |
 | [archive/2026-08-13-reverse-engineering.md](archive/2026-08-13-reverse-engineering.md) | **Handoff date:** 2026-08-13 | 2026-08-13 | frozen |

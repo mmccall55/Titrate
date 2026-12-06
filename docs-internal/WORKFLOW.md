@@ -1,5 +1,5 @@
 ---
-updated: 2026-10-13
+updated: 2026-12-06
 authority: current
 invalidated-by: a change to the build chain, the test harness, or how the site is deployed
 ---
@@ -7,8 +7,11 @@ invalidated-by: a change to the build chain, the test harness, or how the site i
 # Workflow
 
 How to change Titrate safely. For what the app is, see [ARCHITECTURE.md](ARCHITECTURE.md).
-Machine-specific values — checkout path, where the GitHub token lives — are in
-project memory (`environment.md`), not here.
+Machine-specific values — the Python path, the checkout path — are in
+`CLAUDE.local.md` at the repository root (gitignored), not here.
+
+Commands below are written as `python`. Use the project virtual environment's
+interpreter: `.venv/Scripts/python` on Windows, `.venv/bin/python` elsewhere.
 
 ## The rule
 
@@ -74,7 +77,7 @@ new block in `patch()`, and repoint `SHIP_SHA`.
 **4. Regenerate the generated docs.** Do this before building.
 
 ```
-python3 build/make_docs.py
+python build/make_docs.py
 ```
 
 Writes `docs-internal/CHAIN.md`, `INDEX.md`, and the identifier table inside
@@ -93,7 +96,7 @@ git log --reverse --date=short --format='%ad  %s'
 **5. Build.**
 
 ```
-python3 build/build_fork.py
+python build/build_fork.py
 ```
 
 Stages: `[1]` extract upstream ZIP (SHA-checked) → `[2]…[2p]` every patch, SHA
@@ -143,71 +146,49 @@ PASS/FAIL rows. Each test is a standalone script; run each and read the
 | `test_hiddenfeatures.py` | patches 24, 26, 27, 28, 32 — Total Doses hidden, 3-column grid; button labels renamed; with a plan and a storage item seeded, storage and plans are hidden, remaining cards, Quick Log, Log Dose, Dose Log and charts work, no crash, chunk never requested, records untouched |
 | `test_dosetime.py` | patch 22 — card and chart place doses at their recorded time (HH:MM, AM/PM, weekly history); missing or bad time falls back to midnight; negative control is the patch-21 build |
 
-### Running tests in the cloud container
+### Running the tests
 
-The device VM has no Playwright. Stage `docs/` and `tests/` into the container,
-point `TITRATE_SITE` at the staged `docs/`, and run each script. Stage the whole
-`docs/` tree — `test_offline.py` compares the service worker cache against every
-file on disk and cannot pass on a partial copy.
+One-time setup, from the repository root:
 
-`testlib.py` needs three adaptations to run there, which are **not** committed
-because a normal local checkout does not need them:
+```
+python -m venv .venv
+.venv/Scripts/python -m pip install playwright
+.venv/Scripts/python -m playwright install chromium
+```
 
-- `socketserver.ThreadingTCPServer` instead of `TCPServer` — the single-threaded
-  server deadlocks on `page.reload()`
-- `wait_until="load"` instead of `"networkidle"`
-- wait for `objectStoreNames.contains('medications')` before seeding, otherwise
-  the seed races Dexie's first open
+Then run each script, e.g. `.venv/Scripts/python tests/test_regression.py`.
+`TITRATE_SITE` defaults to the checkout's `docs/`; set it only to test another
+build (the patch-21 negative control in `test_dosetime.py`).
 
-Launch Chromium with `executable_path='/opt/pw-browsers/chromium'` and
-`--no-sandbox`.
+Earlier environments needed three local edits to `testlib.py` (threaded server,
+`wait_until="load"`, wait for the `medications` store before seeding). They
+are not committed. If a test hangs on `page.reload()` or a seed races Dexie's
+first open, those are the fixes to try.
 
 ## Git
 
 Branch `main`, remote `origin = https://github.com/mmccall55/Titrate.git`.
+Authentication is Git Credential Manager on this machine; no token file is
+involved.
 
-**Clear stale lock files first.** The project folder mount allows writes but not
-unlinks, so git cannot clean up its own `.git/*.lock` files and a crashed run
-leaves one that blocks every later commit. Request delete permission for the
-project folder once per session, then:
-
-```
-find .git -name '*.lock' -delete
-```
-
-Do this before staging, not after hitting the error.
+`.gitattributes` forces LF in the working tree. The build hashes files on disk,
+so a CRLF checkout would change the service-worker cache fingerprint. The build
+scripts also write with `newline="\n"` for the same reason: a clean build
+leaves `git status` clean on Windows and Linux alike.
 
 ## Deploy
 
-The device VM can commit but its egress does not reach github.com, so the push
-goes through the cloud container.
-
-1. commit on the device
-2. `git bundle create <file> origin/main..main`, copy the bundle into the
-   project folder, stage it along with the token file
-3. in the container: fetch origin, then
-   `git fetch <bundle> main:refs/heads/main`
-4. push with a preemptive auth header:
+**Ask Marc before every push.** A push redeploys the PWA he uses daily.
 
 ```
-git -c http.extraHeader="Authorization: Basic $(printf 'x-access-token:%s' \
-  "$(tr -d '\r\n' < <token-file>)" | base64 -w0)" push origin main
+git push origin main
 ```
 
-   Git sends its first request unauthenticated and only presents credentials
-   after a 401. On that anonymous request the container's git proxy tries to
-   inject its own credential, finds the repo unattached to the session, and
-   returns 403 — so the token is never transmitted. `http.extraHeader` forces
-   preemptive auth on every request. **A proxy 403 is not evidence that the
-   network or the token is broken.**
-
-5. back on the device: `git update-ref refs/remotes/origin/main <newsha>` so the
-   next bundle range is correct, and delete the bundle file
+GitHub Pages rebuilds from `docs/` on `main`.
 
 ## Verify a deploy
 
-GitHub Pages serves `docs/`. The container cannot reach github.io; use the
-desktop browser pane.
+GitHub Pages serves `docs/`. Use the desktop app's browser pane.
 
 - **navigate** the pane to `sw.js?cb=<anything>` and check the
   `titrate-<fingerprint>` cache name matches what the build printed; then
@@ -226,8 +207,10 @@ That is not Marc's data; his installed PWA is untouched.
 
 | environment | used for | quirks |
 |---|---|---|
-| Marc's PC "bifrost", reached through a mounted Linux VM | source of truth, builds, commits | mount allows writes but not unlinks; no Playwright; no github.com egress |
-| Anthropic cloud container | Playwright tests, `node --check`, the push | files must be staged in; `TITRATE_SITE` points at the staged `docs/` |
+| Local checkout in Claude Code (Windows) | builds, tests, commits, push | use the `.venv` interpreter; `python3` on Windows is the Microsoft Store stub |
 | Desktop browser pane | verifying the live deploy | separate browser profile |
 
-A plain local checkout with Python 3.10+ and `pip install playwright && playwright install chromium` removes the first two rows' quirks.
+Until December 2026 the project ran in a Cowork project through a mounted Linux
+VM (no unlinks, no github.com egress) with tests and pushes routed through a
+cloud container. That workflow is retired; it is described in git history and
+in [archive/2026-08-28-transfer-package.md](archive/2026-08-28-transfer-package.md).
