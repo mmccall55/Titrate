@@ -1,5 +1,5 @@
 ---
-updated: 2026-10-13
+updated: 2026-12-13
 authority: current
 invalidated-by: fixing any of these, or discovering a new one
 ---
@@ -12,6 +12,12 @@ Known limitations and backlog. Nothing here is in progress.
 
 **Half-life is first-record-wins** per exact medication string. Editing the
 half-life on a later dose has no effect on the curve.
+
+**A second dose of the same medication on one day replaces the first, without
+warning.** `Gf` upserts on `date` + `medication`, which is also the store's
+primary key, so two doses on one day cannot both be stored without a schema
+change. The calculator's Log this dose button is disabled in that case (patch
+33); the ordinary Log Dose form still overwrites silently.
 
 **Upstream is not frozen.** As of 2026-10-13 `https://glpal.app/app/` serves
 `assets/app/index-aZASsn-R.js`, not the pinned `index-DwosoAbB.js`. The pinned

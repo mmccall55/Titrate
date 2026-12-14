@@ -12,9 +12,9 @@ bundle, so this table also proves the chain is linear, complete, and ends
 at what ships.
 
 - pinned upstream bundle: `a561c9f0a86560313b7165758e131b3140807482ba140922035c810f0d7f5631`
-- shipping bundle:        `1632b24bc59b99b6024c8ce648402540dc36c7160e06786db0814b2c8bbe3b37`
-- patch scripts:           **27**
-- numbered patches:        **32** - the first script applies the
+- shipping bundle:        `9afc10138b8e6fe00e91c1c28f6b953fa8ee48f80eab440da088538a7a30c29e`
+- patch scripts:           **28**
+- numbered patches:        **33** - the first script applies the
   original six fixes in one stage, so script count and patch number differ by five
 
 | # | script | artifact | effect |
@@ -46,6 +46,7 @@ at what ships.
 | 25 | `glpal_patch30_avgpeak.py` | `titrate-index-avgpeak.js` | "Avg Peak (14d)" card on the Doses tab |
 | 26 | `glpal_patch31_calclayout.py` | `titrate-index-calclayout.js` | dosage calculator: results above the input, always shown |
 | 27 | `glpal_patch32_nototaldoses.py` | `titrate-index-nototal.js` | hide the Total Doses card |
+| 28 | `glpal_patch33_logcalc.py` | `titrate-index-logcalc.js` | "Log this dose" button in the dosage calculator |
 
 ## SHA-256 links
 
@@ -79,6 +80,7 @@ at what ships.
 | `glpal_patch30_avgpeak.py` | `a9ba5fcf6250d8fab2b230eadfd0c54aed4f5507dc955de7d0769f8494453a4e` | `49111672aaba7538524bff25b5fd9d243f2aa48f6895d2c94925c666228f69fd` |
 | `glpal_patch31_calclayout.py` | `49111672aaba7538524bff25b5fd9d243f2aa48f6895d2c94925c666228f69fd` | `d24fc503a1d812934b081709608d56d30bbbb5e89d9ddf017910afeed2857c43` |
 | `glpal_patch32_nototaldoses.py` | `d24fc503a1d812934b081709608d56d30bbbb5e89d9ddf017910afeed2857c43` | `1632b24bc59b99b6024c8ce648402540dc36c7160e06786db0814b2c8bbe3b37` |
+| `glpal_patch33_logcalc.py` | `1632b24bc59b99b6024c8ce648402540dc36c7160e06786db0814b2c8bbe3b37` | `9afc10138b8e6fe00e91c1c28f6b953fa8ee48f80eab440da088538a7a30c29e` |
 
 `SHIP_SHA` matches the end of the chain.
 

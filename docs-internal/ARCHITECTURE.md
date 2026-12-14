@@ -427,6 +427,11 @@ unchanged; the daily-log dialog's title still reads "Quick Log".
   samples the next 7 days at 15-minute steps and bisects the dose, using the
   model's linearity (level = base + dose x unit curve). The new dose takes the
   medication and half-life of the most recent record.
+- **Log this dose** (patch 33), between the calculator's results and its input.
+  Opens the Log Dose form (`Dye`, via its `prefill` prop) with today, the
+  calculator's medication and the dose to 2 decimals; nothing is stored until
+  the form is submitted, which also clears the target. Disabled with no usable
+  dose, and when today already has a record for that medication.
 - **Avg Peak (14d)** card (`__glpalAvgPeak`): the mean of the local maxima of
   the modelled total level in the last 336 h whose peak has already happened,
   15-minute sampling; `--` when there are none.

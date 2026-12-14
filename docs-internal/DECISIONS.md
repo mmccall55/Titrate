@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-06
+updated: 2026-12-13
 authority: current
 invalidated-by: nothing — append-only; a reversed decision gets a new entry, the old one stays
 ---
@@ -221,3 +221,17 @@ cache fingerprint (and so the deployed cache name) for an unchanged app.
 
 **Rejected:** relying on `core.autocrlf` alone; it normalises commits but not
 the files the build hashes on disk.
+
+## Logging the calculated dose goes through the Log Dose form (patch 33, 2026-12-13)
+
+The calculator's button opens the existing form prefilled rather than saving
+directly: a stray tap should not create a health record, and the dose can be
+corrected to what was drawn (47 units of 10 mg/ml is 4.70 mg, not 4.74).
+
+The button is blocked when that medication already has a dose today. The store
+key is `[date+medication]`, so saving would replace a dose the calculator has
+just counted in the current level.
+
+**Rejected:** one-tap save. **Rejected:** a button per vial logging the
+whole-unit dose; rounding changes the dose by at most 0.075 mg, far less than
+the model's own error.

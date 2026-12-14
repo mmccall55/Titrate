@@ -99,7 +99,9 @@ EXPECTED_AVGPEAK_SHA = "49111672aaba7538524bff25b5fd9d243f2aa48f6895d2c94925c666
 EXPECTED_CALCLAYOUT_SHA = "d24fc503a1d812934b081709608d56d30bbbb5e89d9ddf017910afeed2857c43"
 # patch 32 (hide Total Doses) runs on top of that
 EXPECTED_NOTOTAL_SHA = "1632b24bc59b99b6024c8ce648402540dc36c7160e06786db0814b2c8bbe3b37"
-SHIP_SHA = EXPECTED_NOTOTAL_SHA  # what actually goes into fork/
+# patch 33 (log the calculated dose) runs on top of that
+EXPECTED_LOGCALC_SHA = "9afc10138b8e6fe00e91c1c28f6b953fa8ee48f80eab440da088538a7a30c29e"
+SHIP_SHA = EXPECTED_LOGCALC_SHA  # what actually goes into fork/
 
 BRAND = "Titrate"
 BRAND_LONG = "Titrate - GLP-1 Tracker"
@@ -400,7 +402,16 @@ def patch():
     if sha256(nototal) != EXPECTED_NOTOTAL_SHA:
         die(f"nototal-patched bundle sha mismatch: {sha256(nototal)}")
     print(f"[2za] patch 32 (Total Doses hidden)  sha256 ok  ({nototal.stat().st_size} bytes)")
-    return nototal
+
+    logcalc = ARTIFACTS / "titrate-index-logcalc.js"
+    r = subprocess.run([sys.executable, str(ROOT / "glpal_patch33_logcalc.py"), str(nototal), str(logcalc)],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        die("glpal_patch33_logcalc.py failed:\n" + r.stdout + r.stderr)
+    if sha256(logcalc) != EXPECTED_LOGCALC_SHA:
+        die(f"logcalc-patched bundle sha mismatch: {sha256(logcalc)}")
+    print(f"[2zb] patch 33 (log the calculated dose)  sha256 ok  ({logcalc.stat().st_size} bytes)")
+    return logcalc
 
 
 # ---------------------------------------------------------------- stage 3
